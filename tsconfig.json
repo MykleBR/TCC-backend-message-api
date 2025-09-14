@@ -1,0 +1,37 @@
+{
+  "extends": "@tsconfig/node20/tsconfig.json",
+  "compilerOptions": {
+    "lib": ["es6", "esnext.bigint"],
+    "allowJs": true,
+    "baseUrl": "src",
+    "outDir": "build",
+    "rootDir": "src",
+    "resolveJsonModule": true,
+    "sourceMap": true,
+    "alwaysStrict": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "strictPropertyInitialization": false,
+    "typeRoots": ["node_modules/@types", "src/types"],
+    "paths": {
+      "@config": ["config"],
+      "@controllers/*": ["controllers/*"],
+      "@enums/*": ["enums/*"],
+      "@interfaces/*": ["interfaces/*"],
+      "@lib/*": ["lib/*"],
+      "@middlewares/*": ["middlewares/*"],
+      "@models": ["models"],
+      "@queries/*": ["queries/*"],
+      "@queues/*": ["queues/*"],
+      "@routes": ["routes"],
+      "@services/*": ["services/*"]
+    },
+    "declaration": true,
+    "noImplicitAny": false,
+    "skipLibCheck": true,
+    "traceResolution": false
+  },
+  "ts-node": { "files": true, "require": ["tsconfig-paths/register"] },
+  "include": ["src", "src/services/company.ts"],
+  "exclude": ["build/**/*"]
+}

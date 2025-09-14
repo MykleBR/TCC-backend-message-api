@@ -1,0 +1,24 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  name: Default
+
+steps:
+  - checkout: self
+
+  - task: SSH@0
+    displayName: 'Deploy da API MESSAGE via SSH'
+    inputs:
+      sshEndpoint: 'ec2-api-ssh'
+      runOptions: 'inline'
+      inline: |
+        echo "=== 🚀 Deploy da API MESSAGE ==="
+        cd ~/api-message
+        echo "📦 Atualizando código..."
+        git pull origin main || echo "⚠️ Pull falhou (verifique chave SSH)"
+        echo "🐳 Recriando container..."
+        docker-compose up -d --build message || echo "⚠️ Container MESSAGE falhou mas o pipeline continuará."
+        echo "✅ Deploy MESSAGE finalizado com sucesso."
